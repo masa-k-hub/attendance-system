@@ -1,0 +1,56 @@
+attendance-system/
+├── frontend/                # React (JSX)
+│   ├── public/              # index.html / 静的ファイル
+│   └── src/
+│       ├── pages/           # 画面ごとのコンポーネント
+│       │   ├── Login.jsx
+│       │   ├── Dashboard.jsx
+│       │   ├── Requests.jsx
+│       │   ├── Admin/
+│       │   │   ├── Approvals.jsx
+│       │   │   └── Users.jsx
+│       ├── components/      # 共通UIパーツ
+│       │   ├── ClockButtons.jsx
+│       │   ├── TodayTimeline.jsx
+│       │   └── MonthlyTable.jsx
+│       ├── store/           # 状態管理(Zustandなど)
+│       │   ├── authStore.js
+│       │   └── attendanceStore.js
+│       ├── lib/
+│       │   └── apiClient.js # axiosインスタンス(BASE_URL設定)
+│       ├── css/             # スタイル
+│       └── App.jsx          # ルーティング設定
+│
+├── backend/                 # FastAPI
+│   ├── app/
+│   │   ├── main.py          # FastAPIエントリーポイント
+│   │   ├── routers/         # ルーター(API)
+│   │   │   ├── auth.py
+│   │   │   ├── attendance.py
+│   │   │   ├── breaks.py
+│   │   │   ├── requests.py
+│   │   │   ├── reports.py
+│   │   │   └── users.py
+│   │   ├── services/        # ビジネスロジック
+│   │   │   └── attendance_service.py
+│   │   ├── db/              # DB関連
+│   │   │   ├── models/      # SQLAlchemy ORMモデル
+│   │   │   │   ├── user.py
+│   │   │   │   ├── attendance.py
+│   │   │   │   └── breaks.py
+│   │   │   ├── session.py   # DB接続管理
+│   │   │   └── init_db.py   # 初期データ投入用
+│   │   ├── schemas/         # Pydanticスキーマ
+│   │   │   ├── auth.py
+│   │   │   ├── user.py
+│   │   │   └── attendance.py
+│   │   ├── core/            # セキュリティ・設定
+│   │   │   ├── security.py  # JWT発行/検証
+│   │   │   └── config.py    # 環境変数読み込み
+│   │   └── tests/           # 単体テスト
+│   └── alembic/             # マイグレーション
+│       └── versions/
+│
+├── docker-compose.yml       # (必要なら) DB+API起動用
+├── requirements.txt         # FastAPI依存ライブラリ
+└── README.md

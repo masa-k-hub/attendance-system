@@ -1,0 +1,30 @@
+フォルダ作成
+mkdir attendance-system
+cd attendance-system
+
+フロントエンド
+npm create vite@latest frontend
+# → React / JavaScript を選択
+cd frontend
+npm install
+cd ..
+
+Tailwind と関連パッケージをインストール
+frontendフォルダ内で実行
+npm install -D tailwindcss postcss autoprefixer
+初期化コマンドを実行
+npx tailwindcss init -p
+
+
+起動方法
+cd frontend && npm run dev
+
+バックエンド
+mkdir backend
+cd backend
+python -m venv venv
+source venv/bin/activate   # (Windowsは venv\Scripts\activate)
+pip install fastapi uvicorn[standard] sqlalchemy alembic pymysql
+cd ..
+起動方法
+cd backend && uvicorn app.main:app --reload

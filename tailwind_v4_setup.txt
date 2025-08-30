@@ -1,0 +1,48 @@
+# Tailwind v4 セットアップ（早ワザ①）
+
+## 1. パッケージをインストール
+```
+npm i -D @tailwindcss/postcss
+```
+
+## 2. postcss.config.js を修正
+```js
+// frontend/postcss.config.js
+export default {
+  plugins: {
+    '@tailwindcss/postcss': {},   // ← v4用にこれだけ書く
+  },
+};
+```
+
+## 3. index.css を修正
+```css
+/* CSSファイルの先頭に置く */
+@import "tailwindcss";
+
+/* Tailwindの後に自前のCSSを書く */
+@layer base {
+  /* ここに基本スタイル */
+}
+@layer components {
+  /* ここに共通コンポーネント用 */
+}
+@layer utilities {
+  /* ここにユーティリティ追加 */
+}
+```
+
+## 4. （任意）tailwind.config.js
+- なくても動く（カスタムしないなら削除OK）
+- カスタムしたいときはそのまま使う
+
+## 5. 開発サーバを再起動
+```
+npm run dev
+```
+
+## 6. 動作確認
+App.jsx に以下を追加して文字が赤くなれば成功
+```jsx
+<h1 className="text-red-500">Hello Tailwind v4</h1>
+```
